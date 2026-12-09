@@ -1,6 +1,13 @@
 name: Refresh SNOWBALL approved ECOS feed
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - AUDIT/V244_ECOS_SOURCE_CATALOG.json
+      - tools/ecos_feed_builder.py
+      - tests/test_ecos_feed_builder.py
+      - .github/workflows/refresh-ecos-feed.yml
   workflow_dispatch:
   schedule:
     - cron: '17 0 * * 1-5'
