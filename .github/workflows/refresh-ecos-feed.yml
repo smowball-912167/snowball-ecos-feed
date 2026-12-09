@@ -1,0 +1,54 @@
+name: Refresh SNOWBALL approved ECOS feed
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 0 * * 1-5'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: snowball-ecos-public-feed
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout feed repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Collect and validate official ECOS series
+        id: collect
+        env:
+          ECOS_API_KEY: ${{ secrets.ECOS_API_KEY }}
+          ECOS_15_PUBLIC_APPROVED_IDS: ''
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "${ECOS_API_KEY:-}" ]]; then
+            echo "published=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::ECOS_API_KEY repository secret is not configured; no feed was fabricated or overwritten."
+            exit 0
+          fi
+          python3 tools/ecos_feed_builder.py
+          echo "published=true" >> "$GITHUB_OUTPUT"
+
+      - name: Commit validated public feed (normal fast-forward push only)
+        if: steps.collect.outputs.published == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/ecos/feed.json site/index.html
+          if git diff --cached --quiet; then
+            echo "Validated feed is unchanged; no commit required."
+            exit 0
+          fi
+          git commit -m "Refresh validated ECOS public feed"
+          git push origin HEAD:refs/heads/main
