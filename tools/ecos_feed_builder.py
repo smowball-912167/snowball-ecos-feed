@@ -25,16 +25,15 @@ def query(spec,now):
         raise DataError('ECOS request failed ('+type(ex).__name__+')') from None
     block=doc.get('StatisticSearch') if isinstance(doc,dict) else None
     if not isinstance(block,dict) or not isinstance(block.get('row'),list): raise DataError('missing StatisticSearch.row')
-    values={};dims={};rejected=0
+    values={};dims={}
     for row in block['row']:
-        if not isinstance(row,dict) or str(row.get('STAT_CODE',''))!=spec['table'] or str(row.get('ITEM_CODE1',''))!=spec['item']:
-            rejected+=1;continue
+        if not isinstance(row,dict) or str(row.get('STAT_CODE',''))!=spec['table'] or str(row.get('ITEM_CODE1',''))!=spec['item']: continue
         period=str(row.get('TIME',''));raw=str(row.get('DATA_VALUE','')).replace(',','').strip()
-        if not re.fullmatch(r'20\\d{6}' if cycle=='D' else r'20\\d{4}',period): rejected+=1;continue
+        if not re.fullmatch(r'20\d{6}' if cycle=='D' else r'20\d{4}',period): continue
         try:value=float(raw)
-        except (ValueError,TypeError): rejected+=1;continue
-        unit=re.sub(r'\\s+','',str(row.get('UNIT_NAME','')))
-        if unit!=re.sub(r'\\s+','',spec['unit']) or not -1e16<value<1e16: rejected+=1;continue
+        except (ValueError,TypeError): continue
+        unit=re.sub(r'\s+','',str(row.get('UNIT_NAME','')))
+        if unit!=re.sub(r'\s+','',spec['unit']) or not -1e16<value<1e16: continue
         dimension=tuple(str(row.get('ITEM_CODE'+str(i),'') or '') for i in (2,3,4))
         if period in values:
             if dimension!=dims[period] or value!=values[period]: raise DataError('duplicate period/multi-dimension ambiguity')
@@ -52,11 +51,11 @@ def query(spec,now):
 
 def produce(now=None,fetch=query):
     now=now or dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date()
-    rows={};errors={}
+    rows={}
     for sid,spec in SPECS.items():
         try: rows[sid]=fetch(spec,now)
-        except Exception as ex: errors[sid]=str(ex)[:90] if isinstance(ex,DataError) else type(ex).__name__
-        print(sid+': '+('ok' if sid in rows else 'unavailable'))
+        except Exception as ex: print(sid+': unavailable ('+(str(ex)[:80] if isinstance(ex,DataError) else type(ex).__name__)+')')
+        else: print(sid+': ok')
     if len(rows)<8 or not {'kr_treasury_3y_d','kr_base_d','kr_cpi_m'}.issubset(rows):
         raise DataError('publication gate: insufficient validated coverage')
     extras={'fx_d','customer_deposit_m','credit_balance_m'}
@@ -75,7 +74,7 @@ def main():
     try: data=produce()
     except DataError as ex: print('No publication: '+str(ex)); return 2
     out=ROOT/'site/ecos/feed.json';out.parent.mkdir(parents=True,exist_ok=True)
-    out.write_text(json.dumps(data,ensure_ascii=False,separators=(',',':'),allow_nan=False)+'\\n',encoding='utf-8')
+    out.write_text(json.dumps(data,ensure_ascii=False,separators=(',',':'),allow_nan=False)+'\n',encoding='utf-8')
     (ROOT/'site/index.html').write_text('<!doctype html><meta charset="utf-8"><title>SNOWBALL ECOS read-only feed</title><p>Public, credential-free observations only.</p>',encoding='utf-8')
     print('PASS validated ECOS feed; API credential not included in output')
     return 0
