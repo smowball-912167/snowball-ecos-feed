@@ -1,0 +1,138 @@
+{
+  "schema": "NT_ECOS_LIVE_AUDIT_V244_STAGING",
+  "series_metadata": {
+    "fx_d": {
+      "name": "원/달러 환율",
+      "table": "731Y001",
+      "item": "0000001",
+      "cycle": "D",
+      "unit": "원"
+    },
+    "kr_base_d": {
+      "name": "한국 기준금리",
+      "table": "722Y001",
+      "item": "0101000",
+      "cycle": "D",
+      "unit": "연%"
+    },
+    "kr_treasury_3y_d": {
+      "name": "한국 국고채 3년물",
+      "table": "817Y002",
+      "item": "010200000",
+      "cycle": "D",
+      "unit": "연%"
+    },
+    "kr_treasury_10y_d": {
+      "name": "한국 국고채 10년물",
+      "table": "817Y002",
+      "item": "010210000",
+      "cycle": "D",
+      "unit": "연%"
+    },
+    "us_cpi_m": {
+      "name": "미국 CPI(지수)",
+      "table": "902Y008",
+      "item": "US",
+      "cycle": "M",
+      "unit": "지수 "
+    },
+    "kospi_d": {
+      "name": "KOSPI 일별 지수",
+      "table": "802Y001",
+      "item": "0001000",
+      "cycle": "D",
+      "unit": "1980.01.04=100 "
+    },
+    "kosdaq_d": {
+      "name": "KOSDAQ 일별 지수",
+      "table": "802Y001",
+      "item": "0089000",
+      "cycle": "D",
+      "unit": "1996.07.01=1000"
+    },
+    "kospi_foreign_d": {
+      "name": "KOSPI 외국인 순매수(억원)",
+      "table": "802Y001",
+      "item": "0030000",
+      "cycle": "D",
+      "unit": "억원"
+    },
+    "kosdaq_foreign_d": {
+      "name": "KOSDAQ 외국인 순매수(억원)",
+      "table": "802Y001",
+      "item": "0113000",
+      "cycle": "D",
+      "unit": "억원"
+    },
+    "us_policy_m": {
+      "name": "미국 정책금리 월별 후보",
+      "table": "902Y006",
+      "item": "US",
+      "cycle": "M",
+      "unit": "%"
+    },
+    "exports_m": {
+      "name": "한국 총수출금액 월별 후보",
+      "table": "901Y118",
+      "item": "T002",
+      "cycle": "M",
+      "unit": "천불"
+    },
+    "kr_cpi_m": {
+      "name": "한국 소비자물가지수 총지수",
+      "table": "901Y009",
+      "item": "0",
+      "cycle": "M",
+      "unit": "2020=100"
+    },
+    "import_price_m": {
+      "name": "한국 수입물가지수 총지수",
+      "table": "401Y015",
+      "item": "*AA",
+      "cycle": "M",
+      "unit": "2020=100"
+    },
+    "ppi_m": {
+      "name": "한국 생산자물가지수 총지수",
+      "table": "404Y014",
+      "item": "*AA",
+      "cycle": "M",
+      "unit": "2020=100"
+    },
+    "customer_deposit_m": {
+      "name": "투자자 예탁금 월별",
+      "table": "901Y056",
+      "item": "S23A",
+      "cycle": "M",
+      "unit": "원"
+    },
+    "credit_balance_m": {
+      "name": "신용융자 잔고 월별",
+      "table": "901Y056",
+      "item": "S23E",
+      "cycle": "M",
+      "unit": "원"
+    },
+    "wti_m": {
+      "name": "WTI 월별",
+      "table": "902Y003",
+      "item": "010101",
+      "cycle": "M",
+      "unit": "달러/배럴"
+    },
+    "gold_m": {
+      "name": "금 월별",
+      "table": "902Y003",
+      "item": "040101",
+      "cycle": "M",
+      "unit": "달러/트로이온스"
+    },
+    "copper_m": {
+      "name": "구리 월별",
+      "table": "902Y003",
+      "item": "040202",
+      "cycle": "M",
+      "unit": "달러/톤"
+    }
+  }
+}
